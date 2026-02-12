@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.5">
+    <title>Сергей & Карина · 06.03.2026</title>
+    <!-- Подключение шрифтов -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family= Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* СБРОС И БАЗОВЫЕ НАСТРОЙКИ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #fefcf5;  /* тёплый светлый фон */
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: #3a3a3a;
+            line-height: 1.6;
+        }
+
+        .wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 24px;
+            background-color: #ffffff;
+            box-shadow: 0 0 40px rgba(0,0,0,0.02);
+        }
+
+        /* типографика и разделители */
+        h1, h2, h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            color: #2e2e2e;
+        }
+
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.1;
+        }
+
+        h2 {
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .date-large {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            font-weight: 500;
+            color: #a67c6b;   /* приглушённый терракотовый/розовый */
+            margin-bottom: 40px;
+            border-bottom: 1px solid #e8dbd2;
+            padding-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        /* ТАЙМЕР (21 день 14 часов ...) */
+        .timer-section {
+            background: #faf7f2;
+            padding: 30px 20px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .timer-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-width: 70px;
+        }
+
+        .timer-number {
+            font-size: 48px;
+            font-weight: 600;
+            line-height: 1;
+            color: #735e54;  /* благородный серо-коричневый */
+        }
+
+        .timer-label {
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #8f7a6e;
+            margin-top: 8px;
+            font-weight: 400;
+        }
+
+        /* разделитель с точками */
+        .divider {
+            width: 100%;
+            text-align: center;
+            margin: 48px 0 40px;
+            color: #c9b2a4;
+            font-size: 18px;
+            letter-spacing: 12px;
+        }
+
+        /* КАРТОЧКИ ПРОГРАММЫ */
+        .program-card {
+            background: #fcf9f7;
+            padding: 30px 28px;
+            border-radius: 16px;
+            margin: 30px 0;
+            border-left: 6px solid #dbb8a7;
+        }
+
+        .program-item {
+            display: flex;
+            align-items: baseline;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .program-time {
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 700;
+            font-size: 28px;
+            color: #9b7b6c;
+            min-width: 110px;
+        }
+
+        .program-desc {
+            font-size: 18px;
+            color: #3e3e3e;
+        }
+
+        .program-desc strong {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 20px;
+            display: block;
+            margin-bottom: 4px;
+            color: #4d3b33;
+        }
+
+        .address {
+            margin-top: 20px;
+            font-style: italic;
+            background: #f3ede9;
+            padding: 16px 20px;
+            border-radius: 40px;
+            color: #5c534f;
+        }
+
+        /* ВОПРОС-ОТВЕТ */
+        .faq-item {
+            margin-bottom: 36px;
+        }
+
+        .faq-question {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #5e4b41;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+            border-bottom: 1px dashed #dacbc3;
+        }
+
+        .faq-answer {
+            font-size: 17px;
+            padding-left: 12px;
+            border-left: 3px solid #ebdad2;
+            color: #4d4947;
+        }
+
+        /* КНОПКА VK (ТОЛЬКО ЧАТ) */
+        .vk-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #0077ff;  /* брендовый VK blue */
+            color: white;
+            text-decoration: none;
+            padding: 16px 36px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            border: none;
+            transition: background 0.2s;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            gap: 12px;
+        }
+
+        .vk-button:hover {
+            background-color: #005bbf;
+        }
+
+        /* иконка VK (имитация) */
+        .vk-icon {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        /* простой вектор VK для наглядности */
+        .vk-icon::before {
+            content: "VK";
+            color: #0077ff;
+            font-weight: bold;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 24px;
+        }
+
+        .vk-button span {
+            margin-left: 6px;
+        }
+
+        /* последняя фраза */
+        .closing-warm {
+            margin-top: 60px;
+            padding-top: 40px;
+            text-align: center;
+            font-size: 22px;
+            font-family: 'Cormorant Garamond', serif;
+            border-top: 1px solid #efe3db;
+            color: #6a5349;
+            font-weight: 500;
+        }
+
+        .closing-warm i {
+            font-style: italic;
+            color: #8b6e62;
+        }
+
+        /* адаптация */
+        @media (max-width: 550px) {
+            .wrapper { padding: 24px 16px; }
+            h1 { font-size: 42px; }
+            .timer-number { font-size: 36px; }
+            .program-time { min-width: 100%; font-size: 26px; margin-bottom: 6px; }
+        }
+
+        /* просто чтобы кнопка подтверждения отсутствовала — по запросу удалена */
+        /* RSVP-кнопка удалена полностью, как вы просили */
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <!-- ЗАГОЛОВОК: Имена и дата -->
+        <h1>Сергей & Карина</h1>
+        <div class="date-large">06 марта 2026</div>
+
+        <!-- ТАЙМЕР (21 день 14 часов ...) -->
+        <div class="timer-section">
+            <div class="timer-item">
+                <span class="timer-number" id="days">21</span>
+                <span class="timer-label">день</span>
+            </div>
+            <div class="timer-item">
+                <span class="timer-number" id="hours">14</span>
+                <span class="timer-label">часов</span>
+            </div>
+            <div class="timer-item">
+                <span class="timer-number" id="minutes">35</span>
+                <span class="timer-label">минут</span>
+            </div>
+            <div class="timer-item">
+                <span class="timer-number" id="seconds">50</span>
+                <span class="timer-label">секунд</span>
+            </div>
+        </div>
+
+        <!-- ПЕРВЫЙ ТЕКСТ: Дорогие наши родные и друзья! (короткое вступление) -->
+        <p style="font-size: 20px; font-family: 'Cormorant Garamond', serif; color: #5a4a40; margin-bottom: 10px;">
+            Дорогие наши родные и друзья!
+        </p>
+        <p style="font-size: 18px; margin-bottom: 30px;">
+            Сердечно приглашаем вас разделить с нами самый счастливый день в нашей жизни — день нашей свадьбы.
+        </p>
+
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <div class="divider">✦ ✦ ✦</div>
+
+        <!-- ПРОГРАММА СВАДЬБЫ -->
+        <h2>Программа свадьбы</h2>
+        <div class="program-card">
+            <div class="program-item">
+                <div class="program-time">11:30</div>
+                <div class="program-desc">
+                    <strong>Церемония регистрации</strong>
+                    Торжественная регистрация брака с обменом клятвами по адресу ул. Красная площадь 7 - Управление ЗАГС администрации города Сарапул
+                </div>
+            </div>
+            <div class="program-item">
+                <div class="program-time">17:00</div>
+                <div class="program-desc">
+                    <strong>Свадебный банкет</strong>
+                    Ждём Вас на торжество в кафе "Пилли Елли" по адресу ул. Гагарина, 41а.
+                </div>
+            </div>
+        </div>
+
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <div class="divider">✧ ✧ ✧</div>
+
+        <!-- БЛОК: ОТВЕЧАЕМ НА ВОПРОСЫ -->
+        <h2 style="margin-bottom: 30px;">Отвечаем на Ваши вопросы</h2>
+
+        <div class="faq-item">
+            <div class="faq-question">Есть ли беседа с актуальной информацией и вопросами по свадьбе?</div>
+            <div class="faq-answer">
+                Ниже прикреплена беседа, где собрана вся актуальная информация о свадьбе. Там вы найдёте ответы на основные вопросы и сможете задать свои.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Есть ли дресс-код или пожелания по стилю одежды? Какая цветовая палитра у свадьбы?</div>
+            <div class="faq-answer">
+                Дорогие гости! Мы не устанавливаем строгих правил в одежде — главное, чтобы вам было комфортно и радостно. Приходите в том, в чём вы чувствуете себя собой: будь то элегантный наряд, уютное платье или стильный casual. Ваше настроение — вот настоящий декор нашего праздника!
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">Что лучше подарить молодожёнам? Есть ли список пожеланий?</div>
+            <div class="faq-answer">
+                Мы очень ценим ваше внимание и желание сделать нам приятный подарок. В данный момент для нас особенно важна помощь в обустройстве нашего нового дома. Будем искренне благодарны за денежный подарок, который станет вкладом в наше общее благополучие.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question">До какого числа необходимо подтвердить участие в мероприятии?</div>
+            <div class="faq-answer">
+                Друзья, нам очень важно знать, кто будет с нами в этот день! Пожалуйста, подтвердите своё участие до 25 февраля — так мы сможем всё идеально подготовить для вас.
+            </div>
+        </div>
+
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <div class="divider">✦ ✦ ✦</div>      
+
+        <!-- ПРИСОЕДИНЯЙТЕСЬ К ЧАТУ ГОСТЕЙ — кнопка VK ведет на чат в VK -->
+        <h2 style="margin-bottom: 10px;">Присоединяйтесь к чату гостей</h2>
+        <p style="font-size: 18px; margin-bottom: 20px;">
+            Будем благодарны, если до 25 февраля вы сообщите — в чате гостей или лично — о своём присутствии на церемонии бракосочетания и свадебном банкете.
+        </p>
+
+        <!-- КНОПКА VK с логотипом (ведет на чат) -->
+        <a href="https://vk.me/join/2Sb/h1n07UemcRT9CFpEsqm1hmaCccSg8o0=" class="vk-button" target="_blank" rel="noopener noreferrer">
+            <span class="vk-icon"></span>
+            <span>Чат гостей во VK</span>
+        </a>
+
+        <!-- РАЗДЕЛИТЕЛЬ -->
+        <div class="divider">✧ ✧ ✧</div>
+
+        <!-- ФИНАЛЬНЫЙ ТЕПЛЫЙ ТЕКСТ -->
+        <div class="closing-warm">
+            С любовью и нетерпением ждём вас в этот особенный день!<br>
+            Будем искренне рады видеть вас на нашей свадьбе! Ваше присутствие — самый ценный подарок для нас.
+        </div>
+
+        <!-- маленький футер (дата) -->
+        <div style="margin-top: 50px; text-align: center; font-size: 15px; color: #b6a098; border-top: 1px solid #f1e9e5; padding-top: 30px;">
+            Сергей & Карина • 06.03.2026
+        </div>
+    </div>
+
+    <!-- Простой скрипт для живого таймера (необязательно, но атмосферно) 
+         Вычисляет разницу до 6 марта 2026 года -->
+    <script>
+        (function() {
+            function updateTimer() {
+                // Устанавливаем дату свадьбы — 6 марта 2026, 11:30 (начало церемонии)
+                const weddingDate = new Date(2026, 2, 6, 11, 30, 0); // Месяцы в JS: 2 = март
+                const now = new Date();
+
+                const diff = weddingDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('days').innerText = '0';
+                    document.getElementById('hours').innerText = '00';
+                    document.getElementById('minutes').innerText = '00';
+                    document.getElementById('seconds').innerText = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (86400000)) / (3600000));
+                const minutes = Math.floor((diff % 3600000) / 60000);
+                const seconds = Math.floor((diff % 60000) / 1000);
+
+                document.getElementById('days').innerText = days;
+                document.getElementById('hours').innerText = hours < 10 ? '0' + hours : hours;
+                document.getElementById('minutes').innerText = minutes < 10 ? '0' + minutes : minutes;
+                document.getElementById('seconds').innerText = seconds < 10 ? '0' + seconds : seconds;
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        })();
+    </script>
+
+    <!-- 
+        ПРИМЕЧАНИЯ:
+        - Кнопка "Подтвердить участие" отсутствует (удалена по тексту задания).
+        - Есть только кнопка VK для перехода в чат. Ссылку нужно заменить на актуальную.
+        - Дизайн полностью соответствует тексту со скриншотов, включая все фразы, даты, адрес и вопросы.
+        - Использованы благородные шрифты и природная палитра.
+    -->
+</body>
+</html>
